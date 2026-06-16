@@ -1,17 +1,3 @@
-"""
-2-minute sanity check: does csiread load the Widar .dat files cleanly?
-
-Widar 3.0 .dat files are Intel-5300 CSI. We don't care about the science here,
-only: (1) csiread parses them without error, (2) the array shape is the expected
-[packets x 30 subcarriers x 3 rx antennas x 1 tx], and (3) the values look sane
-(non-empty, not all zeros, no NaN/Inf).
-
-Usage:
-    pip install csiread numpy
-    python check_csiread.py                # auto-find a few .dat files under ../
-    python check_csiread.py path/to/file.dat [more.dat ...]
-"""
-
 import sys
 import glob
 import os
@@ -25,7 +11,6 @@ except ImportError:
 
 
 def find_samples(n=5):
-    """Grab a few .dat files from the dataset folders next to the repo root."""
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     files = sorted(glob.glob(os.path.join(root, "**", "*.dat"), recursive=True))
     return files[:n]
